@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Priority To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Priority To-Do List</h1>
+      <p class="muted">Add tasks, set priority, sort automatically.</p>
+    </header>
+
+    <section class="controls">
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input id="task-title" placeholder="Task title" required />
+        <select id="task-priority" aria-label="Priority">
+          <option value="High">High 🔴</option>
+          <option value="Medium">Medium 🟠</option>
+          <option value="Low">Low 🟢</option>
+        </select>
+        <input id="task-due" type="date" />
+        <button type="submit" id="add-btn">Add</button>
+      </form>
+
+      <div class="filters">
+        <input id="search" placeholder="Search tasks..." />
+        <select id="filter-priority">
+          <option value="All">All priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <button id="clear-completed">Clear completed</button>
+      </div>
+    </section>
+
+    <section>
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <footer class="footer">
+      <small id="stats"></small>
+    </footer>
+  </main>
+
+  <template id="task-template">
+    <li class="task-item">
+      <div class="left">
+        <input type="checkbox" class="complete-checkbox" />
+        <div class="meta">
+          <div class="title"></div>
+          <div class="sub muted"></div>
+        </div>
+      </div>
+      <div class="right">
+        <span class="priority-pill"></span>
+        <button class="edit-btn" title="Edit">✏️</button>
+        <button class="delete-btn" title="Delete">🗑️</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
